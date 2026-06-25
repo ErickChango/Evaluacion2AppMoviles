@@ -1,51 +1,76 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController correo = TextEditingController();
+  final TextEditingController contrasenia = TextEditingController();
+  bool ver = false;
+
+  void cambiarVer() {
+    setState(() {
+      ver = !ver;
+    });
+  }
+
+  @override
+  void dispose() {
+    correo.dispose();
+    contrasenia.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(child: SizedBox(width: 300, child: formulario(context))),
+      body: Center(
+        child: SizedBox(
+          width: 300,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset("assets/icons/login.png", width: 120, height: 120),
+              const SizedBox(height: 16),
+              TextField(
+                controller: correo,
+                decoration: const InputDecoration(
+                  labelText: "Correo",
+                  prefixIcon: Icon(Icons.email_outlined),
+                ),
+              ),
+              TextField(
+                controller: contrasenia,
+                obscureText: !ver,
+                decoration: InputDecoration(
+                  labelText: "Contraseña",
+                  prefixIcon: const Icon(Icons.lock_outline),
+                  suffix: IconButton(
+                    onPressed: () => cambiarVer(),
+                    icon: const Icon(Icons.remove_red_eye),
+                  ), // IconButton
+                ),
+              ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: () => login(context, correo, contrasenia),
+                label: const Text("Login"),
+                icon: const Icon(Icons.login_outlined),
+              ),
+            ],
+          ), // Column
+        ),
+      ), // Center
     ); // Scaffold
   }
 
-  Widget formulario(context) {
-    TextEditingController correo = TextEditingController();
-    TextEditingController contrasenia = TextEditingController();
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Image.asset("assets/icons/login.png", width: 120, height: 120),
-        const SizedBox(height: 16),
-        TextField(
-          controller: correo,
-          decoration: const InputDecoration(
-            labelText: "Correo",
-            prefixIcon: Icon(Icons.email_outlined),
-          ),
-        ),
-        TextField(
-          controller: contrasenia,
-          obscureText: true,
-          decoration: const InputDecoration(
-            labelText: "Contraseña",
-            prefixIcon: Icon(Icons.lock_outline),
-          ),
-        ),
-        const SizedBox(height: 16),
-        FilledButton.icon(
-          onPressed: () => login(context, correo, contrasenia),
-          label: const Text("Login"),
-          icon: const Icon(Icons.login_outlined),
-        ),
-      ],
-    ); // Column
-  }
-
-  Future<void> login(context, correo, contrasenia) async {
+  Future<void> login(BuildContext context, TextEditingController correo,
+      TextEditingController contrasenia) async {
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: correo.text,
