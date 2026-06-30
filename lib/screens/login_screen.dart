@@ -10,80 +10,83 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController correo = TextEditingController();
-  final TextEditingController contrasenia = TextEditingController();
-  bool ver = false;
-
-  void cambiarVer() {
-    setState(() {
-      ver = !ver;
-    });
-  }
+  final TextEditingController contrasena = TextEditingController();
 
   @override
   void dispose() {
     correo.dispose();
-    contrasenia.dispose();
+    contrasena.dispose();
     super.dispose();
+  }
+
+  Future<void> login() async {
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: correo.text.trim(),
+        password: contrasena.text.trim(),
+      );
+      if (!mounted) return;
+      Navigator.pushReplacementNamed(context, '/home');
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      String mensaje = 'Error al iniciar sesión.';
+      if (e.code == 'user-not-found') {
+        mensaje = 'No existe una cuenta con este correo.';
+      } else if (e.code == 'wrong-password') {
+        mensaje = 'Contraseña incorrecta.';
+      } else if (e.code == 'invalid-email') {
+        mensaje = 'El correo no es válido.';
+      } else if (e.code == 'invalid-credential') {
+        mensaje = 'Credenciales inválidas.';
+      } else if (e.code == 'too-many-requests') {
+        mensaje = 'Demasiados intentos. Intenta más tarde.';
+      }
+      showDialog(
+        context: context,
+        builder: (_) => AlertDialog(
+          title: const Text('Error de autenticacion'),
+          content: Text(mensaje),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(title: const Text('Login')),
       body: Center(
         child: SizedBox(
           width: 300,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset("assets/icons/login.png", width: 120, height: 120),
-              const SizedBox(height: 16),
               TextField(
                 controller: correo,
-                decoration: const InputDecoration(
-                  labelText: "Correo",
-                  prefixIcon: Icon(Icons.email_outlined),
-                ),
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(labelText: 'Correo'),
               ),
+              const SizedBox(height: 8),
               TextField(
-                controller: contrasenia,
-                obscureText: !ver,
-                decoration: InputDecoration(
-                  labelText: "Contraseña",
-                  prefixIcon: const Icon(Icons.lock_outline),
-                  suffix: IconButton(
-                    onPressed: () => cambiarVer(),
-                    icon: const Icon(Icons.remove_red_eye),
-                  ), // IconButton
-                ),
+                controller: contrasena,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: 'Contraseña'),
               ),
               const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: () => login(context, correo, contrasenia),
-                label: const Text("Login"),
-                icon: const Icon(Icons.login_outlined),
+              ElevatedButton(
+                onPressed: login,
+                child: const Text('Iniciar Sesión'),
               ),
             ],
-          ), // Column
+          ),
         ),
-      ), // Center
-    ); // Scaffold
-  }
-
-  Future<void> login(BuildContext context, TextEditingController correo,
-      TextEditingController contrasenia) async {
-    try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
-        email: correo.text,
-        password: contrasenia.text,
-      );
-
-      Navigator.pushNamed(context, "/guardar");
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'user-not-found') {
-        print('No user found for that email.');
-      } else if (e.code == 'wrong-password') {
-        print('Wrong password provided for that user.');
-      }
-    }
+      ),
+    );
   }
 }

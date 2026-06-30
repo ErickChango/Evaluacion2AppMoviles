@@ -4,47 +4,69 @@ import 'firebase_options.dart';
 import 'screens/welcome_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/registro_screen.dart';
-import 'screens/guardar_screen.dart';
-import 'screens/leer_screen.dart';
-import 'screens/detalles_screen.dart';
+import 'screens/transferencias_screen.dart';
+import 'screens/depositos_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  runApp(const AppFire());
+  runApp(const AppBanco());
 }
 
-class AppFire extends StatefulWidget {
-  const AppFire({super.key});
-
-  @override
-  State<AppFire> createState() => _AppFireState();
-}
-
-class _AppFireState extends State<AppFire> {
-  bool modoOscuro = true;
-
-  void cambiarTema() {
-    setState(() {
-      modoOscuro = !modoOscuro;
-    });
-  }
+class AppBanco extends StatelessWidget {
+  const AppBanco({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: modoOscuro ? ThemeData.dark() : ThemeData.light(),
-      initialRoute: "/",
+      title: 'evaluacion2',
+      theme: ThemeData(useMaterial3: true),
+      initialRoute: '/',
       routes: {
-        "/": (context) => WelcomeScreen(cambiarTema),
-        "/login": (context) => LoginScreen(),
-        "/registro": (context) => RegistroScreen(),
-        "/guardar": (context) => GuardarScreen(),
-        "/leer": (context) => LeerScreen(),
-        "/detalles": (context) => DetallesScreen(),
+        '/': (context) => const WelcomeScreen(),
+        '/login': (context) => const LoginScreen(),
+        '/registro': (context) => const RegistroScreen(),
+        '/home': (context) => const TabsScreen(),
       },
-    ); // MaterialApp
+    );
+  }
+}
+
+class TabsScreen extends StatefulWidget {
+  const TabsScreen({super.key});
+
+  @override
+  State<TabsScreen> createState() => _TabsScreenState();
+}
+
+class _TabsScreenState extends State<TabsScreen> {
+  int _index = 0;
+
+  final List<Widget> _screens = const [
+    TransferenciasScreen(),
+    DepositosScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _screens[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.send),
+            label: 'Transferencias',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.savings),
+            label: 'Depósitos',
+          ),
+        ],
+      ),
+    );
   }
 }

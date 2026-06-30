@@ -1,62 +1,103 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-class RegistroScreen extends StatelessWidget {
-  RegistroScreen({super.key});
+class RegistroScreen extends StatefulWidget {
+  const RegistroScreen({super.key});
 
+  @override
+  State<RegistroScreen> createState() => _RegistroScreenState();
+}
+
+class _RegistroScreenState extends State<RegistroScreen> {
   final TextEditingController correo = TextEditingController();
-  final TextEditingController contrasenia = TextEditingController();
-  final TextEditingController nick = TextEditingController();
-  final TextEditingController edad = TextEditingController();
+  final TextEditingController contrasena = TextEditingController();
+
+  @override
+  void dispose() {
+    correo.dispose();
+    contrasena.dispose();
+    super.dispose();
+  }
+
+  Future<void> registrar() async {
+    try {
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: correo.text.trim(),
+        password: contrasena.text.trim(),
+      );
+      if (!mounted) return;
+      showDialog(
+        context: context,
+        builder: (_) => AlertDialog(
+          title: const Text('Éxito'),
+          content: const Text('Registro exitoso.'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.pushReplacementNamed(context, '/login');
+              },
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      );
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      String mensaje = 'Error al registrarse.';
+      if (e.code == 'weak-password') {
+        mensaje = 'La contraseña es muy débil.';
+      } else if (e.code == 'email-already-in-use') {
+        mensaje = 'El correo ya está registrado.';
+      } else if (e.code == 'invalid-email') {
+        mensaje = 'El correo no es válido.';
+      }
+      showDialog(
+        context: context,
+        builder: (_) => AlertDialog(
+          title: const Text('Error'),
+          content: Text(mensaje),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(child: SizedBox(width: 300, child: formulario(context))),
-    ); // Scaffold
-  }
-
-  Widget formulario(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Image.asset("assets/icons/registro.png", width: 30),
-        TextField(controller: correo),
-        TextField(controller: contrasenia),
-        TextField(controller: nick),
-        TextField(controller: edad),
-        FilledButton.icon(
-          onPressed: () => registro(context, correo, contrasenia),
-          label: Text("Registro"),
-          icon: Image.asset("assets/icons/registro.png", width: 30),
+      appBar: AppBar(title: const Text('Registro')),
+      body: Center(
+        child: SizedBox(
+          width: 300,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: correo,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(labelText: 'Correo'),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: contrasena,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: 'Contraseña'),
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: registrar,
+                child: const Text('Registrarse'),
+              ),
+            ],
+          ),
         ),
-      ],
-    ); // Column
-  }
-
-  Future<void> registro(BuildContext context,
-      TextEditingController correo, TextEditingController contrasenia) async {
-    try {
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(
-        email: correo.text,
-        password: contrasenia.text,
-      );
-
-      Navigator.pushNamed(context, "/guardar");
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'weak-password') {
-        print('The password provided is too weak.');
-      } else if (e.code == 'email-already-in-use') {
-        print('The account already exists for that email.');
-
-        showDialog(context: context, builder: (context) =>
-          AlertDialog(
-            title: Text("ERROR"),
-            content: Text("El correo ya está en uso"),
-          ),); // AlertDialog
-      }
-    } catch (e) {
-      print(e);
-    }
+      ),
+    );
   }
 }

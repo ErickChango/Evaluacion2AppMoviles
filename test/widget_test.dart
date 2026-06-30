@@ -5,7 +5,7 @@ import 'package:flutter_aplicacion_13/main.dart';
 void main() {
   testWidgets('WelcomeScreen muestra botones Login y Registro', (WidgetTester tester) async {
     // Construye la app
-    await tester.pumpWidget(const AppFire());
+    await tester.pumpWidget(const AppBanco());
 
     // Verifica que los botones de Login y Registro están presentes
     expect(find.text('Login'), findsOneWidget);

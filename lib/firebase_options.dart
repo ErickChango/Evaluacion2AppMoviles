@@ -41,44 +41,51 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAUbXBPIq6hscBOsq_opV1goT5L43r-ikQ',
-    appId: '1:348068805349:web:99687e591664302693b20c',
-    messagingSenderId: '348068805349',
-    projectId: 'eriiii',
-    authDomain: 'eriiii.firebaseapp.com',
-    storageBucket: 'eriiii.firebasestorage.app',
+    apiKey: 'AIzaSyChQZyxLQzsHEpBBgZYe7th_CL6i_9mXBg',
+    appId: '1:127583231185:web:67f0995dcc495c737b39f0',
+    messagingSenderId: '127583231185',
+    projectId: 'evaluacion2-f10d9',
+    authDomain: 'evaluacion2-f10d9.firebaseapp.com',
+    databaseURL: 'https://evaluacion2-f10d9-default-rtdb.firebaseio.com',
+    storageBucket: 'evaluacion2-f10d9.firebasestorage.app',
+    measurementId: 'G-6P7P762MJD',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyC-GBP6vCVb7wa447b2WhhmFwK2F8fKhcc',
-    appId: '1:348068805349:android:c72cc51cfbf1c84793b20c',
-    messagingSenderId: '348068805349',
-    projectId: 'eriiii',
-    storageBucket: 'eriiii.firebasestorage.app',
+    apiKey: 'AIzaSyCeEEtXHV7hWvGiV3FmcBkeycx7g9e8_GE',
+    appId: '1:127583231185:android:7f1cd38284a30bd47b39f0',
+    messagingSenderId: '127583231185',
+    projectId: 'evaluacion2-f10d9',
+    databaseURL: 'https://evaluacion2-f10d9-default-rtdb.firebaseio.com',
+    storageBucket: 'evaluacion2-f10d9.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDKJXZ3DV8SuPJn3L70FU0e0UsJCQKhuDg',
-    appId: '1:348068805349:ios:7abf48dc56c4c5bb93b20c',
-    messagingSenderId: '348068805349',
-    projectId: 'eriiii',
-    storageBucket: 'eriiii.firebasestorage.app',
+    apiKey: 'AIzaSyBr_SyM0-9XM_izELrjVX56rkTPbfkd7dY',
+    appId: '1:127583231185:ios:80d7ddf8eb31ae067b39f0',
+    messagingSenderId: '127583231185',
+    projectId: 'evaluacion2-f10d9',
+    databaseURL: 'https://evaluacion2-f10d9-default-rtdb.firebaseio.com',
+    storageBucket: 'evaluacion2-f10d9.firebasestorage.app',
     iosBundleId: 'com.example.flutterAplicacion13',
   );
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDKJXZ3DV8SuPJn3L70FU0e0UsJCQKhuDg',
-    appId: '1:348068805349:ios:7abf48dc56c4c5bb93b20c',
-    messagingSenderId: '348068805349',
-    projectId: 'eriiii',
-    storageBucket: 'eriiii.firebasestorage.app',
+    apiKey: 'AIzaSyBr_SyM0-9XM_izELrjVX56rkTPbfkd7dY',
+    appId: '1:127583231185:ios:80d7ddf8eb31ae067b39f0',
+    messagingSenderId: '127583231185',
+    projectId: 'evaluacion2-f10d9',
+    databaseURL: 'https://evaluacion2-f10d9-default-rtdb.firebaseio.com',
+    storageBucket: 'evaluacion2-f10d9.firebasestorage.app',
     iosBundleId: 'com.example.flutterAplicacion13',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAUbXBPIq6hscBOsq_opV1goT5L43r-ikQ',
-    appId: '1:348068805349:web:0cb069d2c7ce07fd93b20c',
-    messagingSenderId: '348068805349',
-    projectId: 'eriiii',
-    authDomain: 'eriiii.firebaseapp.com',
-    storageBucket: 'eriiii.firebasestorage.app',
+    apiKey: 'AIzaSyChQZyxLQzsHEpBBgZYe7th_CL6i_9mXBg',
+    appId: '1:127583231185:web:d4d9ca56868816737b39f0',
+    messagingSenderId: '127583231185',
+    projectId: 'evaluacion2-f10d9',
+    authDomain: 'evaluacion2-f10d9.firebaseapp.com',
+    databaseURL: 'https://evaluacion2-f10d9-default-rtdb.firebaseio.com',
+    storageBucket: 'evaluacion2-f10d9.firebasestorage.app',
+    measurementId: 'G-4L9EVCHS9Q',
   );
 }

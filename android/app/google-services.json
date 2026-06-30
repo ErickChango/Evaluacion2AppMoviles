@@ -1,13 +1,14 @@
 {
   "project_info": {
-    "project_number": "348068805349",
-    "project_id": "eriiii",
-    "storage_bucket": "eriiii.firebasestorage.app"
+    "project_number": "127583231185",
+    "firebase_url": "https://evaluacion2-f10d9-default-rtdb.firebaseio.com",
+    "project_id": "evaluacion2-f10d9",
+    "storage_bucket": "evaluacion2-f10d9.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:348068805349:android:c72cc51cfbf1c84793b20c",
+        "mobilesdk_app_id": "1:127583231185:android:7f1cd38284a30bd47b39f0",
         "android_client_info": {
           "package_name": "com.example.flutter_aplicacion_13"
         }
@@ -15,7 +16,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyC-GBP6vCVb7wa447b2WhhmFwK2F8fKhcc"
+          "current_key": "AIzaSyCeEEtXHV7hWvGiV3FmcBkeycx7g9e8_GE"
         }
       ],
       "services": {
